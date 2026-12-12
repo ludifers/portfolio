@@ -10,9 +10,21 @@ This portfolio leads with embedded systems and hardware-software integration, al
 
 ## Featured Projects
 
-- **N.A.V.I. Smart Wheelchair** - Embedded systems prototype combining computer vision, sensing, and hardware control.
+- **N.A.V.I. Smart Wheelchair** - Raspberry Pi 5 and ESP32 powered-wheelchair prototype with computer vision, distance sensing, and embedded safety controls. Its page includes key results, system architecture diagrams, prototype test results, and the senior design demo video.
+- **Interactive Desktop Aquarium** - ESP32-S3 desktop aquarium prototype with a TFT display, an ambient light sensor, and a custom enclosure (in progress).
 - **Deadman's Tale** - Unity pirate adventure game with exploration, combat, progression, multiplayer systems, and custom UI.
-- **OutlookAI Template** - Public Outlook add-in template for building an AI-assisted email reply tool without using private backend credentials.
+
+More projects are listed in the project archive.
+
+## Project Pages
+
+Each project page is generated from its entry in `src/data/projects.js`. Optional fields add sections only when present:
+
+- `keyResults` - headline result cards under the overview
+- `systemDesign` - system architecture signal flow and control flow diagrams
+- `prototypeTesting` - engineering requirement specifications and overall test results tables
+- `futureWork` - reflection section
+- `links.demo` - a YouTube link is embedded as a demo video; other links open in a new tab
 
 ## Tech Stack
 
