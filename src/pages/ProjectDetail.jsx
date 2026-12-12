@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Navigate, useNavigate, useParams } from "react-router-dom"
 import { projects } from "../data/projects"
+import ProjectTechTags from "../components/ProjectTechTags"
 
 const statusStyles = {
   COMPLETE: "border-green-800/70 bg-green-500/10 text-green-400",
@@ -42,11 +43,44 @@ function ProjectDetail() {
   }
 
   const project = projects[projectIndex]
+  const isPortraitImage = project.imageFit === "portrait"
+  const preserveImageRatio = isPortraitImage || project.imageFit === "screenshot"
   const imagePositionClass = project.imagePosition || "object-center"
   const imageMode =
     project.imageFit === "contain" || project.imageFit === "logo"
       ? "object-contain p-6"
       : "object-cover"
+  const hasNamedDemo = Boolean(project.links.demo && project.links.demoLabel)
+  const demoLink = project.links.demo && (
+    <a
+      href={project.links.demo}
+      target="_blank"
+      rel="noreferrer"
+      className="rounded-lg border border-cyan-800 bg-cyan-950/40 px-4 py-3 text-sm font-semibold text-cyan-300 transition hover:border-cyan-400 hover:text-white"
+    >
+      {project.links.demoLabel || "Live Demo"}
+    </a>
+  )
+  const githubLink = project.links.github ? (
+    <a
+      href={project.links.github}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex w-fit shrink-0 items-center rounded-lg border border-cyan-800/70 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-400 transition hover:border-cyan-500 hover:text-cyan-300"
+      aria-label={`Open GitHub repository for ${project.title}`}
+    >
+      {hasNamedDemo ? "GitHub ↗" : "GITHUB"}
+    </a>
+  ) : (
+    <button
+      type="button"
+      onClick={() => window.alert("Coming soon")}
+      className="inline-flex w-fit shrink-0 rounded-lg border border-cyan-800/70 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-400 transition hover:border-cyan-500 hover:text-cyan-300"
+      aria-label={`GitHub repository unavailable for ${project.title}`}
+    >
+      GITHUB
+    </button>
+  )
 
   return (
     <main className="terminal-scrollbar min-h-screen overflow-y-auto bg-black text-white">
@@ -55,8 +89,8 @@ function ProjectDetail() {
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
             <div>
               <div ref={titleMenuRef} className="relative max-w-full">
-                <div className="flex max-w-full flex-nowrap items-center gap-8 overflow-visible">
-                  <h1 className="shrink-0 text-4xl font-bold leading-tight sm:text-5xl">
+                <div className="flex max-w-full flex-wrap items-center gap-x-8 gap-y-3">
+                  <h1 className="max-w-full text-4xl font-bold leading-tight sm:text-5xl">
                     <button
                       type="button"
                       onClick={() => setTitleMenuOpen((open) => !open)}
@@ -65,30 +99,11 @@ function ProjectDetail() {
                       aria-haspopup="listbox"
                       aria-label="Choose a project from the title"
                     >
-                      <span className="whitespace-nowrap">{project.title}</span>
+                      {project.title}
                     </button>
                   </h1>
 
-                  {project.links.github ? (
-                    <a
-                      href={project.links.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex w-fit shrink-0 rounded-lg border border-cyan-800/70 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-400 transition hover:border-cyan-500 hover:text-cyan-300"
-                      aria-label={`Open GitHub repository for ${project.title}`}
-                    >
-                      GITHUB
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => window.alert("Coming soon")}
-                      className="inline-flex w-fit shrink-0 rounded-lg border border-cyan-800/70 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-400 transition hover:border-cyan-500 hover:text-cyan-300"
-                      aria-label={`GitHub repository unavailable for ${project.title}`}
-                    >
-                      GITHUB
-                    </button>
-                  )}
+                  {!hasNamedDemo && githubLink}
                 </div>
 
                 {titleMenuOpen && (
@@ -137,18 +152,17 @@ function ProjectDetail() {
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-300">
                 {project.summary}
               </p>
+              {hasNamedDemo && (
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {demoLink}
+                  {project.links.github && githubLink}
+                </div>
+              )}
             </div>
 
-            {project.links.demo && (
+            {!hasNamedDemo && demoLink && (
               <div className="flex flex-wrap gap-3 lg:justify-end">
-                <a
-                  href={project.links.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-lg border border-cyan-800 bg-cyan-950/40 px-4 py-3 text-sm font-semibold text-cyan-300 transition hover:border-cyan-400 hover:text-white"
-                >
-                  Live Demo
-                </a>
+                {demoLink}
               </div>
             )}
           </div>
@@ -157,14 +171,14 @@ function ProjectDetail() {
         {project.image && (
           <section className="border-b border-zinc-800 py-8">
             <div
-              className={`overflow-hidden rounded-lg border border-zinc-800 ${
+              className={`overflow-hidden rounded-lg border border-zinc-800 ${isPortraitImage ? "mx-auto max-w-[28rem]" : ""} ${
                 project.imageFit === "logo" ? "bg-white" : "bg-zinc-950"
               }`}
             >
               <img
                 src={project.image}
-                alt={`${project.title} preview`}
-                className={project.imageFit === "screenshot"
+                alt={project.imageAlt || `${project.title} preview`}
+                className={preserveImageRatio
                   ? "block h-auto w-full"
                   : `h-[18rem] w-full sm:h-[26rem] ${imageMode} ${imagePositionClass}`}
               />
@@ -183,16 +197,7 @@ function ProjectDetail() {
             <p className="max-w-3xl text-xl leading-relaxed text-gray-300">
               {project.details}
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-gray-300"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+            <ProjectTechTags technologies={project.stack} className="mt-6" />
           </div>
         </section>
 

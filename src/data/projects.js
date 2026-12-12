@@ -6,7 +6,6 @@ export const projects = [
     imageFit: "screenshot",
     category: "SIMULATION",
     status: "COMPLETE",
-    featured: false,
     summary:
       "A C++ warehouse fleet simulator with autonomous robots, BFS and A* pathfinding, traffic coordination, and delivery performance tracking.",
     details:
@@ -132,8 +131,6 @@ export const projects = [
     title: "Deadman's Tale",
     category: "GAME_DEVELOPMENT",
     status: "COMPLETE",
-    featured: true,
-    showcaseOrder: 2,
     summary:
       "A pirate adventure game developed in Unity with exploration, combat, progression, multiplayer systems, and a custom user interface.",
     image: "/projects/deadmans-tale.png",
@@ -179,7 +176,6 @@ export const projects = [
     title: "Two Trials",
     category: "GAME_DEVELOPMENT",
     status: "COMPLETE",
-    featured: false,
     summary:
       "A playable Roblox demo experience published as a compact game project for testing mechanics, pacing, and player flow.",
     details:
@@ -208,7 +204,6 @@ export const projects = [
     title: "Energy Floor Tile",
     category: "SUSTAINABLE_SYSTEMS",
     status: "PLANNED",
-    featured: false,
     summary:
       "A prototype floor system that explores how everyday pedestrian movement can be converted into measurable electrical energy.",
     details:
@@ -238,7 +233,6 @@ export const projects = [
     title: "Food Finder App",
     category: "WEB_SYSTEMS",
     status: "COMPLETE",
-    featured: false,
     summary:
       "A completed restaurant discovery app prototype built to explore how users could find food by budget, distance, cravings, and vibe.",
     image: "/projects/food-finder.png",
@@ -258,7 +252,7 @@ export const projects = [
       "Prototype user flow",
       "GitHub code archive",
     ],
-    stack: ["React", "JavaScript", "MySQL", "UI Design"],
+    stack: ["React", "JavaScript", "MySQL", "UI Design", "Vite"],
     links: {
       github: "https://github.com/ludifers/food-finder",
       demo: "",
@@ -269,7 +263,6 @@ export const projects = [
     title: "Contact Manager",
     category: "FULL_STACK_WEB",
     status: "COMPLETE",
-    featured: false,
     summary:
       "A full-stack contact manager where users can register, log in, and manage a personal address book with searchable contact records.",
     image: "/projects/contact-manager.png",
@@ -304,8 +297,6 @@ export const projects = [
     title: "OutlookAI Template",
     category: "AI_TOOLS",
     status: "COMPLETE",
-    featured: true,
-    showcaseOrder: 3,
     summary:
       "A public Outlook add-in template that helps developers build their own AI email assistant without using my private backend or API key.",
     image: "/projects/outlookai-template.png",
@@ -340,11 +331,8 @@ export const projects = [
     title: "StudyRewards",
     category: "FULL_STACK_WEB",
     status: "COMPLETE",
-    featured: false,
     summary:
       "A full-stack study platform where users create flashcard sets, take quizzes, earn points, and unlock reward themes while studying.",
-    image: "/projects/studyrewards.png",
-    imageFit: "contain",
     details:
       "Built for COP4331 as a team large project with a React/TypeScript frontend, Express API, MongoDB models, authentication flows, rewards logic, and a companion Flutter mobile app.",
     problem:
@@ -370,6 +358,7 @@ export const projects = [
       "React",
       "TypeScript",
       "Express",
+      "REST APIs",
       "MongoDB",
       "Mongoose",
       "Flutter",
@@ -385,7 +374,6 @@ export const projects = [
     title: "Projection Mapping Installation",
     category: "INTERACTIVE_MEDIA",
     status: "PLANNED",
-    featured: false,
     summary:
       "An interactive installation that combines physical design, projected animation, and sensors to transform a static surface into a responsive environment.",
     details:
@@ -417,45 +405,70 @@ export const projects = [
     },
   },
   {
-    id: "navi-smart-wheelchair",
-    title: "N.A.V.I. Smart Wheelchair",
+    id: "interactive-desktop-aquarium",
+    title: "Interactive Desktop Aquarium",
     category: "EMBEDDED_SYSTEMS",
     status: "IN_PROGRESS",
-    featured: true,
-    showcaseOrder: 1,
+    image: "/projects/interactive-desktop-aquarium-octopus.png",
+    imageAlt: "Purple pixel-art octopus with cyan highlights",
+    imageFit: "contain",
     summary:
-      "A smart wheelchair prototype that combines computer vision, environmental sensing, and embedded control to improve navigation and obstacle awareness.",
-    image: "/projects/navi-smart-wheelchair.png",
-    imageFit: "featured-banner",
-    imagePosition: "object-[center_36%]",
+      "An ESP32-S3 desktop aquarium prototype with a TFT display, an ambient light sensor, and a custom enclosure.",
     details:
-      "An assistive technology project combining Raspberry Pi processing, ESP32 control, computer vision, and multiple sensing systems.",
+      "I’m building an interactive desktop aquarium as a personal embedded hardware project.",
     problem:
-      "Powered wheelchair users can encounter obstacles and navigation challenges while traditional systems provide limited awareness of the surrounding environment.",
+      "The project brings a display, a light sensor, and a controller together in a compact desktop enclosure.",
     solution:
-      "Develop a wheelchair system that combines cameras, distance sensors, orientation sensing, embedded processing, and emergency controls to provide additional environmental awareness and navigation assistance.",
+      "I’m pairing an ESP32-S3 with a TFT display and ambient light sensor, and designing a 3D-printable enclosure in Autodesk Fusion.",
     role:
-      "Develop the sensing and processing system by integrating the Raspberry Pi, cameras, ESP32, IMU, and ultrasonic sensors while contributing to computer vision, communication, testing, and overall hardware-software integration.",
+      "I’m assembling the electronics, checking connections with a multimeter, testing with a bench power supply, and designing the enclosure.",
     features: [
-      "Computer vision",
-      "Red hazard detection",
-      "Green target detection",
-      "Time-of-Flight depth sensing",
-      "Ultrasonic obstacle detection",
-      "Orientation sensing",
-      "Emergency stop",
-      "Joystick control",
-      "Raspberry Pi 5",
-      "ESP32 control",
+      "ESP32-S3, TFT display, and ambient light sensing",
+      "Soldered electronics assembly and bench testing",
+      "3D-printable enclosure with component mounting and cable management",
     ],
-    stack: ["Python", "OpenCV", "Raspberry Pi", "ESP32", "Embedded Systems"],
+    stack: ["ESP32-S3", "TFT Display", "Autodesk Fusion", "Electronics Assembly"],
     links: {
       github: "",
       demo: "",
     },
   },
+  {
+    id: "navi-smart-wheelchair",
+    title: "N.A.V.I. Smart Wheelchair",
+    category: "EMBEDDED_SYSTEMS",
+    status: "COMPLETE",
+    summary:
+      "A joystick-controlled powered wheelchair prototype that combines computer vision, distance sensing, and embedded safety controls.",
+    image: "/projects/navi-smart-wheelchair.webp",
+    imageAlt: "Front view of the N.A.V.I. prototype with its joystick, display, and wiring",
+    imageFit: "portrait",
+    imagePosition: "object-[center_26%]",
+    details:
+      "N.A.V.I. was built as a UCF computer and electrical engineering senior design project. A Raspberry Pi 5 handled computer vision and the user interface, while an ESP32 handled joystick input, local sensor checks, and safety overrides.",
+    problem:
+      "We wanted to add obstacle awareness to a powered wheelchair while preserving manual joystick control and allowing the embedded controller to respond if communication with the vision computer was lost.",
+    solution:
+      "We used the Raspberry Pi for camera processing and sent a safety flag to the ESP32 over USB-to-UART. The ESP32 handled the emergency stop, communication watchdog, ultrasonic checks, and tilt monitoring. Steering remained under joystick control in the final prototype.",
+    role:
+      "I worked on the software architecture, vision integration, wiring plan, and prototype testing. I also presented how the Raspberry Pi and ESP32 communicated and how the ESP32 handled safety overrides.",
+    features: [
+      "Manual joystick control and a physical emergency stop",
+      "Camera-based color detection with OpenCV",
+      "Time-of-flight and ultrasonic distance sensing",
+      "ESP32 communication watchdog and tilt monitoring",
+    ],
+    stack: ["Raspberry Pi 5", "ESP32", "Python", "OpenCV", "UART"],
+    links: {
+      github: "https://github.com/willjucf/NAVI",
+      demo: "https://www.youtube.com/watch?v=WfCmjrXcVtw",
+      demoLabel: "Watch Senior Design Demo ↗",
+    },
+  },
 ].sort((a, b) => a.title.localeCompare(b.title))
 
-export const featuredProjects = projects
-  .filter((project) => project.featured)
-  .sort((a, b) => a.showcaseOrder - b.showcaseOrder)
+export const ledgerProjects = [
+  "navi-smart-wheelchair",
+  "interactive-desktop-aquarium",
+  "deadmans-tale",
+].map((id) => projects.find((project) => project.id === id))

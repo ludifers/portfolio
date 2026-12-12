@@ -4,20 +4,22 @@ import Navbar from "./components/Navbar"
 import Hero from "./components/Hero"
 import About from "./components/About"
 import Projects from "./components/Projects"
+import HomepageProjects from "./components/HomepageProjects"
 import Skills from "./components/Skills"
 import Certificates from "./components/Certificates"
 import Contact from "./components/Contact"
 import ProjectDetail from "./pages/ProjectDetail"
+import ProjectArchive from "./pages/ProjectArchive"
 
 function Homepage() {
   return (
-    <div className="terminal-scrollbar h-screen overflow-y-auto snap-y snap-proximity scroll-smooth md:snap-mandatory">
+    <main className="flex flex-col gap-11 bg-black px-5 pb-12 pt-24 text-white sm:gap-14 sm:px-8 sm:pb-16 sm:pt-28">
       <Hero />
       <About />
       <Skills />
       <Certificates />
-      <Projects preview />
-    </div>
+      <HomepageProjects />
+    </main>
   )
 }
 
@@ -55,6 +57,7 @@ function App()
       <Route path="/" element={<Homepage />}></Route>
       
       <Route path="/projects" element={<Projects />}></Route>
+      <Route path="/projects/archive" element={<ProjectArchive />}></Route>
       <Route path="/projects/:projectId" element={<ProjectDetail />}></Route>
  
       <Route path="/contact" element={<Contact />}></Route>

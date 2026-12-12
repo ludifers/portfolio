@@ -1,18 +1,28 @@
 import { useRef, useState } from "react";
 
+const reportRows = [
+  ["OPERATOR", "Shay Akbari"],
+  ["PROGRAM", "Computer Engineering"],
+  ["INSTITUTION", "University of Central Florida"],
+  ["GRADUATION", "December 2026"],
+  ["STATUS", "SEEKING JOB"],
+  ["AVAILABILITY", "OPEN"],
+];
+
+const fieldClass = "w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-white placeholder:text-zinc-500 focus:border-cyan-400 focus:outline-none";
+const labelClass = "mb-2 block font-mono text-xs font-medium tracking-wide text-zinc-300";
+
 function Contact() {
   const formRef = useRef(null);
   const [formStatus, setFormStatus] = useState("idle");
 
   async function handleSubmit() {
     const form = formRef.current;
-
     if (!form || !form.reportValidity()) {
       return;
     }
 
     setFormStatus("sending");
-
     const formData = new FormData(form);
 
     try {
@@ -36,149 +46,100 @@ function Contact() {
   }
 
   return (
-    <div className="terminal-scrollbar h-screen overflow-y-auto snap-y snap-proximity scroll-smooth bg-black text-white md:snap-mandatory">
-    <section className="min-h-screen snap-start bg-black px-5 pt-32 pb-16 flex items-center sm:px-9 sm:pt-40 sm:pb-24">
-      <div className="max-w-6xl mx-auto w-full">
-        <div>
-          <p className="text-gray-600 tracking-[0.28em] text-xs sm:tracking-[0.4em] sm:text-sm">
-            TERMINAL // CONTACT
+    <main className="bg-black px-5 pb-12 pt-24 text-white sm:px-8 sm:pb-16 sm:pt-28">
+      <div className="mx-auto max-w-6xl">
+        <header className="rounded-3xl border border-cyan-900/60 bg-[radial-gradient(ellipse_at_top_right,#122a33,#0d141b_45%,#09090b_75%)] p-5 sm:p-8 lg:p-10">
+          <p className="font-mono text-xs tracking-widest text-cyan-400">TERMINAL // CONTACT</p>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Get In Touch</h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            I’m looking for entry-level hardware roles and am also open to
+            software opportunities.
           </p>
+        </header>
 
-          <h1 className="text-4xl font-bold mt-6 sm:text-5xl">Get In Touch</h1>
+        <div className="mt-5 grid gap-4 sm:mt-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <section aria-labelledby="terminal-report" className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+            <h2 id="terminal-report" className="border-b border-zinc-800 px-5 py-4 font-mono text-xs font-semibold tracking-widest text-cyan-300 sm:px-6">
+              SYSTEM_STATUS // REPORT
+            </h2>
+            <dl className="divide-y divide-zinc-800 px-5 sm:px-6">
+              {reportRows.map(([label, value]) => (
+                <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                  <dt className="font-mono text-xs tracking-wide text-zinc-400">{label}</dt>
+                  <dd className="text-sm font-medium text-zinc-100">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
-          <p className="text-gray-400 mt-4 max-w-2xl leading-relaxed">
-            Currently seeking job opportunities in embedded systems, FPGA
-            design, and computer architecture.
-          </p>
-
-          <div className="w-20 h-px bg-cyan-400 mt-6"></div>
-        </div>
-
-        <div className="grid gap-5 mt-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="bg-zinc-950 border border-cyan-900/60 rounded-2xl p-5 sm:p-8">
-          <p className="text-gray-600 tracking-[0.28em] text-xs sm:tracking-[0.4em] sm:text-sm mb-8">
-            SYSTEM_STATUS // REPORT
-          </p>
-
-          <div className="space-y-2">
-            <div className="flex flex-col gap-1 border-b border-zinc-800 py-4 sm:flex-row sm:justify-between">
-              <span className="text-gray-500 text-sm font-semibold">
-                OPERATOR
-              </span>
-              <span className="font-semibold">Shay Akbari</span>
-            </div>
-
-            <div className="flex flex-col gap-1 border-b border-zinc-800 py-4 sm:flex-row sm:justify-between">
-              <span className="text-gray-500 text-sm font-semibold">
-                PROGRAM
-              </span>
-              <span className="font-semibold">Computer Engineering</span>
-            </div>
-
-            <div className="flex flex-col gap-1 border-b border-zinc-800 py-4 sm:flex-row sm:justify-between">
-              <span className="text-gray-500 text-sm font-semibold">
-                INSTITUTION
-              </span>
-              <span className="font-semibold">
-                University of Central Florida
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-1 border-b border-zinc-800 py-4 sm:flex-row sm:justify-between">
-              <span className="text-gray-500 text-sm font-semibold">
-                GRADUATION
-              </span>
-              <span className="font-semibold">December 2026</span>
-            </div>
-
-            <div className="flex flex-col gap-1 border-b border-zinc-800 py-4 sm:flex-row sm:justify-between">
-              <span className="text-gray-500 text-sm font-semibold">
-                STATUS
-              </span>
-              <span className="font-semibold">SEEKING JOB</span>
-            </div>
-
-            <div className="flex flex-col gap-1 py-4 sm:flex-row sm:justify-between">
-              <span className="text-gray-500 text-sm font-semibold">
-                AVAILABILITY
-              </span>
-              <span className="font-semibold">OPEN</span>
-            </div>
-          </div>
-        </div>
-
-        <div>
-        <div className="bg-zinc-950 border border-cyan-900/60 rounded-2xl p-5 sm:p-8">
-          <p className="text-gray-600 tracking-[0.28em] text-xs sm:tracking-[0.4em] sm:text-sm mb-8">
-            CONNECT // LINKS
-          </p>
-
-          <div className="space-y-6">
-            <div className="flex flex-col gap-1 border-b border-zinc-800 py-4 sm:flex-row sm:justify-between">
-              <a
-                href="mailto:shaya.brz@gmail.com"
-                className="text-gray-400 hover:text-cyan-500 cursor-pointer"
-              >
-                shaya.brz@gmail.com
-              </a>
-            </div>
-
-            <div className="flex flex-col gap-1 border-b border-zinc-800 py-4 sm:flex-row sm:justify-between">
-              <a
-                href="https://github.com/ludifers"
-                target="_blank"
-                rel="noreferrer"
-                className="text-gray-400 hover:text-cyan-500 cursor-pointer"
-              >
-                GitHub
-              </a>
-            </div>
+          <div className="flex min-w-0 flex-col gap-4">
+            <section aria-labelledby="terminal-links" className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+              <h2 id="terminal-links" className="border-b border-zinc-800 px-5 py-4 font-mono text-xs font-semibold tracking-widest text-cyan-300 sm:px-6">
+                CONNECT // LINKS
+              </h2>
+              <ul className="divide-y divide-zinc-800 px-5 sm:px-6">
+                <li>
+                  <a
+                    href="mailto:shaya.brz@gmail.com"
+                    className="block break-words py-3 text-zinc-200 transition hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-400"
+                  >
+                    shaya.brz@gmail.com
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/ludifers"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block py-3 text-zinc-200 transition hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-400"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/shaya-akbari-251630301/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block py-3 text-zinc-200 transition hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-400"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+              </ul>
+            </section>
 
             <a
-              href="https://www.linkedin.com/in/shaya-akbari-251630301/"
-              target="_blank"
-              rel="noreferrer"
-              className="text-gray-400 hover:text-cyan-500 cursor-pointer"
+              id="resume-download"
+              href="/shay-akbari-resume.pdf"
+              download
+              className="flex min-h-16 grow items-center justify-center rounded-xl border border-cyan-800/70 bg-cyan-950/30 px-5 py-4 text-center font-mono text-base font-semibold text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-950/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 sm:px-6 sm:text-lg"
             >
-              LinkedIn
+              DOWNLOAD_RESUME.PDF
             </a>
           </div>
         </div>
 
-        <a
-          id="resume-download"
-          href="/shay-akbari-resume.pdf"
-          download
-          className="block bg-zinc-950 border border-cyan-700 rounded-2xl p-4 mt-5 hover:border-cyan-500 transition duration-300"
+        <section
+          id="contact-form"
+          aria-labelledby="terminal-form-heading"
+          className="mt-6 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 sm:mt-8"
         >
-          <span className="block w-full text-center text-gray-400 hover:text-cyan-400 transition">
-            DOWNLOAD_RESUME.PDF
-          </span>
-        </a>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="contact-form"
-      className="min-h-screen snap-start bg-black px-5 pt-28 pb-20 flex items-center sm:px-9"
-    >
-      <div className="max-w-6xl mx-auto w-full">
-        <div className="bg-zinc-950 border border-cyan-900/60 rounded-2xl p-5 sm:p-8">
-          <div className="flex items-center gap-2 mb-8 border-b border-zinc-800 pb-4">
-            <div className=" w-3 h-3 rounded-full bg-red-500"></div>
-            <div className=" w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div className=" w-3 h-3 rounded-full bg-green-500"></div>
-            <p className="text-gray-500 text-xs ml-2 break-all sm:text-sm sm:ml-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-zinc-800 bg-zinc-900/70 px-5 py-4 sm:px-6">
+            <div aria-hidden="true" className="flex gap-1.5">
+              <span className="size-2.5 rounded-full bg-red-400"></span>
+              <span className="size-2.5 rounded-full bg-amber-400"></span>
+              <span className="size-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <h2 id="terminal-form-heading" className="break-words font-mono text-xs text-cyan-200 sm:text-sm">
               guest@portfolio:~$ send-message
-            </p>
+            </h2>
           </div>
 
           <form
             ref={formRef}
             onSubmit={(event) => event.preventDefault()}
-            className="space-y-5"
+            className="grid gap-4 p-5 sm:grid-cols-2 sm:gap-5 sm:p-6"
           >
             <input
               type="text"
@@ -188,81 +149,80 @@ function Contact() {
               autoComplete="off"
             />
 
-            <div>
-              <label className="block text-gray-500 text-sm mb-2">NAME *</label>
+            <div className="min-w-0">
+              <label htmlFor="contact-name" className={labelClass}>NAME *</label>
               <input
+                id="contact-name"
                 type="text"
                 name="name"
                 placeholder="guest"
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-cyan-400"
+                className={fieldClass}
               />
             </div>
 
-            <div>
-              <label className="block text-gray-500 text-sm mb-2">
-                EMAIL *
-              </label>
+            <div className="min-w-0">
+              <label htmlFor="contact-email" className={labelClass}>EMAIL *</label>
               <input
+                id="contact-email"
                 type="email"
                 name="email"
                 placeholder="guest@company.com"
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-cyan-400"
+                className={fieldClass}
               />
             </div>
 
-            <div>
-              <label className="block text-gray-500 text-sm mb-2">
-                SUBJECT *
-              </label>
+            <div className="min-w-0 sm:col-span-2">
+              <label htmlFor="contact-subject" className={labelClass}>SUBJECT *</label>
               <input
+                id="contact-subject"
                 type="text"
                 name="subject"
                 placeholder='--subject "Job Opportunity" '
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-cyan-400"
+                className={fieldClass}
               />
             </div>
 
-            <div>
-              <label className="block text-gray-500 text-sm mb-2">
-                MESSAGE *
-              </label>
+            <div className="min-w-0 sm:col-span-2">
+              <label htmlFor="contact-message" className={labelClass}>MESSAGE *</label>
               <textarea
+                id="contact-message"
                 name="message"
                 placeholder="Type your message here..."
                 required
-                className="w-full h-36 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder:text-gray-600 focus:outline-none focus:border-cyan-400 resize-none"
+                className={`h-36 resize-none ${fieldClass}`}
               />
             </div>
 
-            <button
-              type="button"
-              onClick={handleSubmit}
-              disabled={formStatus === "sending"}
-              className="w-full px-6 py-3 bg-cyan-400 sm:w-auto text-black rounded-xl font-semibold hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-70 transition"
-            >
-              {formStatus === "sending" ? "SENDING..." : "SEND_MESSAGE"}
-            </button>
+            <div className="sm:col-span-2">
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={formStatus === "sending"}
+                className="w-full rounded-lg bg-cyan-300 px-5 py-3 font-mono text-sm font-semibold text-black transition hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+              >
+                {formStatus === "sending" ? "SENDING..." : "SEND_MESSAGE"}
+              </button>
 
-            {formStatus === "success" && (
-              <p className="text-cyan-400 font-semibold">
-                MESSAGE_SENT // Thank you, your message was submitted
-                successfully.
-              </p>
-            )}
+              {formStatus === "success" && (
+                <p role="status" className="mt-4 font-semibold text-cyan-400">
+                  MESSAGE_SENT // Thank you, your message was submitted
+                  successfully.
+                </p>
+              )}
 
-            {formStatus === "error" && (
-              <p className="text-red-400 font-semibold">
-                MESSAGE_FAILED // Please try again or email me directly.
-              </p>
-            )}
+              {formStatus === "error" && (
+                <p role="alert" className="mt-4 font-semibold text-red-400">
+                  MESSAGE_FAILED // Please try again or email me directly.
+                </p>
+              )}
+            </div>
           </form>
-        </div>
+        </section>
       </div>
-    </section>
-    </div>
+    </main>
   );
 }
 

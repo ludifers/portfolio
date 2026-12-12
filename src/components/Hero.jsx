@@ -1,53 +1,66 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router-dom"
+import { projects } from "../data/projects"
+
+const naviProject = projects.find((project) => project.id === "navi-smart-wheelchair")
 
 function Hero() {
   return (
-    <section className="min-h-screen snap-start flex items-center bg-black text-white px-5 pt-28 pb-12 sm:px-8 sm:pt-24 sm:pb-16">
-      <div className="w-full max-w-6xl mx-auto">
-      <div className="mb-8">
-        <p className="text-gray-600 tracking-[0.28em] text-xs sm:tracking-[0.4em] sm:text-sm">
-          PORTFOLIO_INTERFACE
+    <section className="mx-auto grid w-full max-w-6xl items-center gap-7 rounded-3xl border border-cyan-900/60 bg-[radial-gradient(ellipse_at_top_right,#122a33,#0d141b_45%,#09090b_75%)] p-5 sm:p-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-10 lg:p-10">
+      <div>
+        <p className="font-mono text-xs tracking-widest text-cyan-400">PORTFOLIO_INTERFACE</p>
+        <p className="mt-2 text-base font-medium text-zinc-300">System Overview</p>
+        <h1 className="mt-5 text-4xl font-bold leading-none tracking-tight text-white sm:text-6xl">
+          Shaya Akbari
+        </h1>
+
+        <p className="mt-5 max-w-2xl font-mono text-sm leading-relaxed text-cyan-300 sm:text-base">
+          COMPUTER ENGINEERING // EMBEDDED HARDWARE // PROTOTYPING &amp; TEST
+        </p>
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+          I build and test embedded hardware. My projects involve soldering and
+          assembling electronics, integrating sensors with ESP32 and Raspberry Pi,
+          and designing 3D-printable enclosures in Autodesk Fusion.
         </p>
 
-        <p className="text-xl font-semibold mt-4 sm:text-2xl">System Overview</p>
-
-        <div className="w-20 h-px bg-cyan-400 mt-5"></div>
-      </div>
-
-      <h1 className="text-4xl font-bold sm:text-6xl">Shay Akbari</h1>
-
-      <p className="text-base text-cyan-400 mt-4 leading-relaxed sm:text-xl">
-        COMPUTER ENGINEERING // EMBEDDED SYSTEMS // DIGITAL DESIGN
-      </p>
-
-      <p className="text-base text-gray-400 mt-5 max-w-3xl leading-relaxed sm:text-xl">
-        I build systems that connect software to physical hardware, with a focus
-        on embedded control, sensor integration, and digital design. My work
-        includes smart mobility prototypes and hardware-connected software.
-      </p>
-
-      <div className="flex flex-col gap-3 mt-6 sm:flex-row sm:gap-4">
-        <Link to="/projects">
-          <button className="w-full px-6 py-3 bg-cyan-400 hover:bg-cyan-500 text-black rounded-xl transition duration-300 cursor-pointer sm:w-auto">
+        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+          <Link
+            to="/projects"
+            className="rounded-lg bg-cyan-300 px-3 py-3 text-center font-mono text-sm font-semibold text-black transition hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 sm:px-4"
+          >
             VIEW_WORK
-          </button>
-        </Link>
-
-        <Link to="/contact#resume-download">
-          <button className="w-full px-6 py-3 border border-cyan-800 bg-cyan-950/40 hover:border-cyan-400 text-cyan-300 hover:text-white rounded-xl transition duration-300 cursor-pointer sm:w-auto">
+          </Link>
+          <Link
+            to="/contact#resume-download"
+            className="rounded-lg border border-cyan-800 bg-cyan-950/40 px-3 py-3 text-center font-mono text-sm font-semibold text-cyan-200 transition hover:border-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 sm:px-4"
+          >
             VIEW_RESUME
-          </button>
-        </Link>
-
-        <Link to="/contact#contact-form">
-          <button className="w-full px-6 py-3 border border-zinc-700 bg-zinc-900 hover:border-cyan-400 hover:bg-zinc-800 text-gray-200 hover:text-cyan-300 rounded-xl transition duration-300 cursor-pointer sm:w-auto">
+          </Link>
+          <Link
+            to="/contact#contact-form"
+            className="col-span-2 rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-center font-mono text-sm font-semibold text-zinc-200 transition hover:border-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+          >
             CONTACT_ME
-          </button>
-        </Link>
+          </Link>
+        </div>
       </div>
-      </div>
+
+      <Link
+        to={`/projects/${naviProject.id}`}
+        aria-label={`View ${naviProject.title}`}
+        className="relative isolate block aspect-[4/3] overflow-hidden rounded-xl border border-cyan-800/60 bg-zinc-900 transition hover:border-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 lg:aspect-[4/5] lg:max-h-[28rem] lg:justify-self-end"
+      >
+        <img
+          src="/projects/navi-homepage.webp"
+          alt="A person seated in the N.A.V.I. Smart Wheelchair prototype"
+          className="h-full w-full object-cover object-[center_40%] lg:object-center"
+        />
+        <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-zinc-950/95 px-4 py-3 text-sm font-medium text-zinc-100">
+          {naviProject.title}
+          <span aria-hidden="true" className="text-cyan-300">→</span>
+        </span>
+      </Link>
     </section>
-  );
+  )
 }
 
-export default Hero;
+export default Hero

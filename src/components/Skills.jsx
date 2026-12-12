@@ -1,80 +1,51 @@
+import HomepageSectionHeading from "./HomepageSectionHeading"
+
 const skillGroups = [
   {
-    title: "EMBEDDED",
-    summary: "Hardware platforms and sensing tools used in my embedded projects.",
-    skills: ["Raspberry Pi", "ESP32", "Sensor Integration", "OpenCV"],
+    title: "Hardware & Bench Testing",
+    skills: ["Soldering", "Electronics Assembly", "Wiring", "Multimeter", "Bench Power Supply"],
   },
   {
-    title: "PROGRAMMING",
-    summary: "C/C++ and Python for systems programming, processing, and control.",
-    skills: ["C", "C++", "Python", "JavaScript", "Lua"],
+    title: "Embedded Systems",
+    skills: ["ESP32 / ESP32-S3", "Raspberry Pi", "Sensor Integration", "UART", "SPI", "I²C"],
   },
   {
-    title: "HARDWARE",
-    summary: "Digital design and board-level engineering foundations.",
-    skills: ["FPGA Design", "PCB Design", "Digital Logic"],
+    title: "Design & Simulation",
+    skills: ["Autodesk Fusion", "3D-Printable Enclosure Design", "LTspice"],
   },
   {
-    title: "WEB_SYSTEMS",
-    summary: "Frontend and data tools for building interactive software.",
-    skills: ["React", "Tailwind CSS", "MySQL", "REST APIs"],
-  },
-  {
-    title: "TOOLS",
-    summary: "Workflow tools for building, debugging, and version control.",
-    skills: ["Git", "GitHub", "Vite", "Linux"],
+    title: "Programming & Tools",
+    skills: ["C/C++", "Python", "OpenCV", "Git", "GitHub"],
   },
 ]
 
 function Skills() {
   return (
-    <section className="min-h-screen snap-start bg-black text-white px-5 pt-28 pb-12 flex items-center sm:px-8 sm:pb-16">
-      <div className="w-full max-w-6xl mx-auto">
-        <p className="text-gray-600 tracking-[0.28em] text-xs sm:tracking-[0.4em] sm:text-sm">
-          SYSTEM_CAPABILITIES
-        </p>
+    <section className="mx-auto w-full max-w-6xl">
+      <HomepageSectionHeading label="SYSTEM_CAPABILITIES" title="Skills" />
 
-        <h2 className="text-3xl font-bold mt-4 sm:text-4xl">Skills</h2>
+      <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 lg:grid-cols-4">
+        {skillGroups.map((group) => (
+          <div
+            key={group.title}
+            className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-5"
+          >
+            <h3 className="text-sm font-semibold text-cyan-200">
+              {group.title}
+            </h3>
 
-        <div className="w-20 h-px bg-cyan-400 mt-6"></div>
-
-        <p className="text-gray-400 mt-4 max-w-2xl leading-relaxed">
-          Embedded platforms, systems programming, and digital design, supported
-          by software tools and engineering workflows.
-        </p>
-
-        <div className="grid gap-4 mt-8 sm:mt-10 md:grid-cols-2 xl:grid-cols-5">
-          {skillGroups.map((group) => (
-            <div
-              key={group.title}
-              className="bg-zinc-950 border border-cyan-900/60 rounded-2xl p-5 hover:border-cyan-500 transition duration-300"
-            >
-              <div className="flex items-center justify-between gap-4 border-b border-zinc-800 pb-4">
-                <h3 className="text-cyan-400 font-semibold tracking-[0.2em] text-sm">
-                  {group.title}
-                </h3>
-                <span className="text-gray-600 text-sm">
-                  {String(group.skills.length).padStart(2, "0")}
-                </span>
-              </div>
-
-              <p className="text-gray-500 mt-4 leading-relaxed text-sm">
-                {group.summary}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mt-5">
-                {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="border border-zinc-800 bg-zinc-900 text-gray-300 rounded-lg px-2.5 py-2 text-sm hover:text-cyan-400 hover:border-cyan-800 transition"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {group.skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="max-w-full rounded-md bg-zinc-900 px-2 py-1 text-sm text-zinc-300"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   )

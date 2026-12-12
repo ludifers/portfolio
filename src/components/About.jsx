@@ -1,57 +1,42 @@
+import HomepageSectionHeading from "./HomepageSectionHeading"
+
 function About() {
   return (
-    <section className="min-h-screen snap-start bg-black text-white px-5 pt-28 pb-12 flex items-center sm:px-8 sm:pb-16">
-      <div className="w-full max-w-6xl mx-auto">
-        <p className="text-gray-600 tracking-[0.28em] text-xs sm:tracking-[0.4em] sm:text-sm">
-          OPERATOR_PROFILE
-        </p>
+    <section className="mx-auto w-full max-w-6xl">
+      <HomepageSectionHeading label="OPERATOR_PROFILE" title="About Me" />
 
-        <h2 className="text-3xl font-bold mt-4 sm:text-4xl">About Me</h2>
-
-        <div className="w-20 h-px bg-cyan-400 mt-6"></div>
-
-        <div className="bg-zinc-950 border border-cyan-900/60 rounded-2xl px-5 py-8 sm:px-8 mt-10 text-center">
-          <p className="text-gray-300 text-base leading-relaxed max-w-3xl mx-auto sm:text-lg">
-            I am a Computer Engineering senior at the University of Central
-            Florida, focused on embedded systems and hardware-software
-            integration. I enjoy working close to the hardware, whether that
-            means writing C/C++, designing digital logic, integrating sensors,
-            or connecting software to real-world devices.
+      <div className="mt-5 grid items-start gap-5 sm:mt-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-10">
+        <div className="max-w-3xl space-y-4 text-base leading-relaxed text-zinc-300">
+          <p className="text-zinc-100 sm:text-lg">
+            I studied Computer Engineering at the University of Central Florida.
+            I’m interested in embedded hardware, electronics prototyping, and
+            hardware testing.
           </p>
 
-          <p className="text-gray-400 mt-5 leading-relaxed max-w-3xl mx-auto">
-            My current interests include embedded control, computer architecture,
-            FPGA design, and sensor processing. Through projects like the
-            N.A.V.I. Smart Wheelchair, I work with Raspberry Pi, ESP32, and
-            computer vision to connect sensing with system behavior. I am
-            seeking roles in embedded systems and digital design where I can
-            learn from experienced engineers and turn practical ideas into
-            working systems.
+          <p>
+            For my N.A.V.I. Smart Wheelchair senior design project, I worked on
+            Raspberry Pi–ESP32 integration, wiring planning, and prototype testing.
+            On my Interactive Desktop Aquarium, I’m assembling the electronics,
+            checking connections with a multimeter, and designing a custom
+            enclosure in Autodesk Fusion. I’m looking for an entry-level role
+            where I can help build, debug, and test electronic systems.
           </p>
-
-          <div className="grid sm:grid-cols-3 gap-4 mt-8">
-            <div className="border border-zinc-800 rounded-xl p-4">
-              <p className="text-gray-600 text-xs tracking-[0.2em]">FOCUS</p>
-              <p className="text-cyan-400 font-semibold mt-2">
-                Embedded Systems / Digital Design
-              </p>
-            </div>
-
-            <div className="border border-zinc-800 rounded-xl p-4">
-              <p className="text-gray-600 text-xs tracking-[0.2em]">PROGRAM</p>
-              <p className="text-cyan-400 font-semibold mt-2">
-                Computer Engineering
-              </p>
-            </div>
-
-            <div className="border border-zinc-800 rounded-xl p-4">
-              <p className="text-gray-600 text-xs tracking-[0.2em]">STATUS</p>
-              <p className="text-cyan-400 font-semibold mt-2">
-                Seeking Job
-              </p>
-            </div>
-          </div>
         </div>
+
+        <dl className="grid divide-y divide-zinc-800 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:grid-cols-1 lg:divide-x-0 lg:divide-y">
+          <div className="px-4 py-3.5">
+            <dt className="font-mono text-xs tracking-widest text-zinc-400">FOCUS</dt>
+            <dd className="mt-1 font-medium text-cyan-200">Embedded Hardware / Prototyping &amp; Test</dd>
+          </div>
+          <div className="px-4 py-3.5">
+            <dt className="font-mono text-xs tracking-widest text-zinc-400">PROGRAM</dt>
+            <dd className="mt-1 font-medium text-cyan-200">Computer Engineering · UCF</dd>
+          </div>
+          <div className="px-4 py-3.5">
+            <dt className="font-mono text-xs tracking-widest text-zinc-400">STATUS</dt>
+            <dd className="mt-1 font-medium text-cyan-200">Hardware Preferred · Open to Software</dd>
+          </div>
+        </dl>
       </div>
     </section>
   )
