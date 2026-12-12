@@ -1,7 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 const reportRows = [
-  ["OPERATOR", "Shay Akbari"],
+  ["OPERATOR", "Shaya Akbari"],
   ["PROGRAM", "Computer Engineering"],
   ["INSTITUTION", "University of Central Florida"],
   ["GRADUATION", "December 2026"],
@@ -13,8 +14,42 @@ const fieldClass = "w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py
 const labelClass = "mb-2 block font-mono text-xs font-medium tracking-wide text-zinc-300";
 
 function Contact() {
+  const { hash } = useLocation();
   const formRef = useRef(null);
+  const resumeRef = useRef(null);
   const [formStatus, setFormStatus] = useState("idle");
+
+  useEffect(() => {
+    const card = resumeRef.current;
+    if (hash !== "#resume-download" || !card) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let pulse;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.9) return;
+      observer.disconnect();
+      const resting = { transform: "scale(1)", boxShadow: "0 0 0 0 rgb(34 211 238 / 0)" };
+      const highlighted = {
+        transform: reduceMotion ? "scale(1)" : "scale(1.05)",
+        boxShadow: "0 0 0 4px rgb(34 211 238 / 0.35)",
+      };
+      pulse = card.animate(
+        [
+          { ...resting, easing: "ease-out" },
+          { ...highlighted, offset: 1 / 6 },
+          { ...highlighted, offset: 5 / 6, easing: "ease-in" },
+          resting,
+        ],
+        { duration: 3000 }
+      );
+    }, { rootMargin: "-80px 0px 0px", threshold: 0.9 });
+    observer.observe(card);
+
+    return () => {
+      observer.disconnect();
+      pulse?.cancel();
+    };
+  }, [hash]);
 
   async function handleSubmit() {
     const form = formRef.current;
@@ -110,6 +145,7 @@ function Contact() {
             </section>
 
             <a
+              ref={resumeRef}
               id="resume-download"
               href="/shay-akbari-resume.pdf"
               download

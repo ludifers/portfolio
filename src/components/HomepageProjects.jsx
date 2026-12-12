@@ -1,13 +1,8 @@
 import { Link } from "react-router-dom"
 import { ledgerProjects } from "../data/projects"
 import HomepageSectionHeading from "./HomepageSectionHeading"
+import ProjectStatus from "./ProjectStatus"
 import ProjectTechTags from "./ProjectTechTags"
-
-const statusStyles = {
-  COMPLETE: "text-emerald-300",
-  IN_PROGRESS: "text-amber-300",
-  PLANNED: "text-violet-300",
-}
 
 function ProjectCard({ project }) {
   return (
@@ -28,7 +23,7 @@ function ProjectCard({ project }) {
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-xs">
           <p className="tracking-wide text-cyan-300">{project.category}</p>
-          <span className={statusStyles[project.status] || "text-zinc-400"}>{project.status}</span>
+          <ProjectStatus status={project.status} />
         </div>
         <h3 className="mt-3 text-xl font-semibold tracking-tight text-white transition group-hover:text-cyan-200 sm:text-2xl">
           {project.title}

@@ -1,13 +1,9 @@
-import { useEffect, useRef, useState } from "react"
+import { Fragment, useEffect, useRef, useState } from "react"
 import { Navigate, useNavigate, useParams } from "react-router-dom"
 import { projects } from "../data/projects"
+import ProjectStatus from "../components/ProjectStatus"
 import ProjectTechTags from "../components/ProjectTechTags"
-
-const statusStyles = {
-  COMPLETE: "border-green-800/70 bg-green-500/10 text-green-400",
-  IN_PROGRESS: "border-yellow-800/70 bg-yellow-500/10 text-yellow-400",
-  PLANNED: "border-purple-800/70 bg-purple-500/10 text-purple-400",
-}
+import { ProjectPrototypeTesting, ProjectSystemDesign } from "../components/ProjectEngineeringSections"
 
 function ProjectDetail() {
   const { projectId } = useParams()
@@ -43,22 +39,21 @@ function ProjectDetail() {
   }
 
   const project = projects[projectIndex]
-  const isPortraitImage = project.imageFit === "portrait"
-  const preserveImageRatio = isPortraitImage || project.imageFit === "screenshot"
   const imagePositionClass = project.imagePosition || "object-center"
-  const imageMode =
-    project.imageFit === "contain" || project.imageFit === "logo"
-      ? "object-contain p-6"
-      : "object-cover"
-  const hasNamedDemo = Boolean(project.links.demo && project.links.demoLabel)
+  const sideImageMode =
+    project.imageFit === "logo"
+      ? "bg-white object-contain p-6"
+      : project.imageFit === "contain"
+      ? "bg-zinc-950 object-contain p-4"
+      : `bg-zinc-950 lg:object-cover ${imagePositionClass}`
+  const youtubeId = project.links.demo?.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/)?.[1]
   const demoLink = project.links.demo && (
     <a
-      href={project.links.demo}
-      target="_blank"
-      rel="noreferrer"
+      href={youtubeId ? "#demo-video" : project.links.demo}
+      {...(youtubeId ? {} : { target: "_blank", rel: "noreferrer" })}
       className="rounded-lg border border-cyan-800 bg-cyan-950/40 px-4 py-3 text-sm font-semibold text-cyan-300 transition hover:border-cyan-400 hover:text-white"
     >
-      {project.links.demoLabel || "Live Demo"}
+      {youtubeId ? "Watch Demo ↓" : project.links.demoLabel || "Live Demo"}
     </a>
   )
   const githubLink = project.links.github ? (
@@ -66,19 +61,19 @@ function ProjectDetail() {
       href={project.links.github}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex w-fit shrink-0 items-center rounded-lg border border-cyan-800/70 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-400 transition hover:border-cyan-500 hover:text-cyan-300"
+      className="inline-flex w-fit shrink-0 items-center rounded-lg border border-cyan-800/70 bg-cyan-500/10 px-4 py-3 text-sm font-semibold text-cyan-400 transition hover:border-cyan-500 hover:text-cyan-300"
       aria-label={`Open GitHub repository for ${project.title}`}
     >
-      {hasNamedDemo ? "GitHub ↗" : "GITHUB"}
+      GitHub ↗
     </a>
   ) : (
     <button
       type="button"
       onClick={() => window.alert("Coming soon")}
-      className="inline-flex w-fit shrink-0 rounded-lg border border-cyan-800/70 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-400 transition hover:border-cyan-500 hover:text-cyan-300"
+      className="inline-flex w-fit shrink-0 rounded-lg border border-cyan-800/70 bg-cyan-500/10 px-4 py-3 text-sm font-semibold text-cyan-400 transition hover:border-cyan-500 hover:text-cyan-300"
       aria-label={`GitHub repository unavailable for ${project.title}`}
     >
-      GITHUB
+      GitHub
     </button>
   )
 
@@ -103,7 +98,6 @@ function ProjectDetail() {
                     </button>
                   </h1>
 
-                  {!hasNamedDemo && githubLink}
                 </div>
 
                 {titleMenuOpen && (
@@ -139,56 +133,26 @@ function ProjectDetail() {
                 <p className="text-xs font-semibold tracking-[0.28em] text-cyan-400 sm:tracking-[0.4em]">
                   {project.category}
                 </p>
-                <span
-                  className={`inline-flex w-fit rounded-lg border px-3 py-2 text-xs ${
-                    statusStyles[project.status] ||
-                    "border-zinc-800 bg-zinc-900 text-gray-500"
-                  }`}
-                >
-                  {project.status}
-                </span>
+                <ProjectStatus status={project.status} />
               </div>
 
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-300">
                 {project.summary}
               </p>
-              {hasNamedDemo && (
-                <div className="mt-5 flex flex-wrap gap-3">
-                  {demoLink}
-                  {project.links.github && githubLink}
-                </div>
-              )}
+              <div className="mt-5 flex flex-wrap gap-3">
+                {demoLink}
+                {githubLink}
+              </div>
             </div>
 
-            {!hasNamedDemo && demoLink && (
-              <div className="flex flex-wrap gap-3 lg:justify-end">
-                {demoLink}
-              </div>
-            )}
           </div>
         </section>
 
-        {project.image && (
-          <section className="border-b border-zinc-800 py-8">
-            <div
-              className={`overflow-hidden rounded-lg border border-zinc-800 ${isPortraitImage ? "mx-auto max-w-[28rem]" : ""} ${
-                project.imageFit === "logo" ? "bg-white" : "bg-zinc-950"
-              }`}
-            >
-              <img
-                src={project.image}
-                alt={project.imageAlt || `${project.title} preview`}
-                className={preserveImageRatio
-                  ? "block h-auto w-full"
-                  : `h-[18rem] w-full sm:h-[26rem] ${imageMode} ${imagePositionClass}`}
-              />
-            </div>
-          </section>
-        )}
-
-        <section className="grid gap-8 border-b border-zinc-800 py-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <section className={`grid gap-8 border-b border-zinc-800 py-10 ${project.image
+          ? "lg:grid-cols-[18rem_minmax(0,1fr)_22rem]"
+          : "lg:grid-cols-[18rem_minmax(0,1fr)]"}`}>
           <div>
-            <p className="text-xs font-semibold tracking-[0.28em] text-cyan-400 sm:tracking-[0.4em]">
+            <p className="text-xs font-semibold tracking-[0.28em] text-gray-400 sm:tracking-[0.4em]">
               OVERVIEW
             </p>
             <div className="mt-5 h-px w-20 bg-cyan-400"></div>
@@ -199,29 +163,55 @@ function ProjectDetail() {
             </p>
             <ProjectTechTags technologies={project.stack} className="mt-6" />
           </div>
+          {project.image && (
+            <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+              <img
+                src={project.image}
+                alt={project.imageAlt || `${project.title} preview`}
+                className={`block h-auto w-full rounded-lg border border-zinc-800 lg:absolute lg:inset-0 lg:h-full ${sideImageMode}`}
+              />
+            </div>
+          )}
         </section>
+
+        {project.keyResults && (
+          <section aria-label="Key results" className="border-b border-zinc-800 py-8">
+            <dl className="grid gap-3 sm:grid-cols-3">
+              {project.keyResults.map((item) => (
+                <div key={item.label} className="rounded-xl border border-cyan-900/60 bg-cyan-950/20 px-5 py-4">
+                  <dt className="text-sm text-gray-400">{item.label}</dt>
+                  <dd className="mt-1 text-3xl font-semibold tracking-tight text-cyan-200">{item.value}</dd>
+                  {item.note && <dd className="mt-1 text-xs text-gray-400">{item.note}</dd>}
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         <section className="border-b border-zinc-800 py-4">
           {[
+            ["MY_ROLE", project.role],
             ["PROBLEM", project.problem],
             ["SOLUTION", project.solution],
-            ["MY_ROLE", project.role],
           ].map(([label, text]) => (
-            <article
-              key={label}
-              className="grid gap-4 border-b border-zinc-900 py-7 last:border-b-0 lg:grid-cols-[18rem_minmax(0,1fr)]"
-            >
-              <p className="text-xs font-semibold tracking-[0.24em] text-gray-600">
-                {label}
-              </p>
-              <p className="max-w-3xl leading-relaxed text-gray-400">{text}</p>
-            </article>
+            <Fragment key={label}>
+              <article className="grid gap-4 border-b border-zinc-900 py-7 last:border-b-0 lg:grid-cols-[18rem_minmax(0,1fr)]">
+                <p className="text-xs font-semibold tracking-[0.24em] text-gray-400">
+                  {label}
+                </p>
+                <p className="max-w-3xl leading-relaxed text-gray-400">{text}</p>
+              </article>
+              {label === "SOLUTION" && project.systemDesign && (
+                <ProjectSystemDesign paths={project.systemDesign.paths} diagrams={project.systemDesign.diagrams} />
+              )}
+            </Fragment>
           ))}
         </section>
 
+        {project.features?.length > 0 && (
         <section className="grid gap-8 border-b border-zinc-800 py-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <div>
-            <p className="text-xs font-semibold tracking-[0.28em] text-cyan-400 sm:tracking-[0.4em]">
+            <p className="text-xs font-semibold tracking-[0.28em] text-gray-400 sm:tracking-[0.4em]">
               FEATURES
             </p>
           </div>
@@ -236,6 +226,42 @@ function ProjectDetail() {
             ))}
           </div>
         </section>
+        )}
+
+        {project.prototypeTesting && <ProjectPrototypeTesting tests={project.prototypeTesting} />}
+
+        {youtubeId && (
+          <section
+            id="demo-video"
+            aria-labelledby="demo-video-heading"
+            className="scroll-mt-24 grid gap-5 border-b border-zinc-800 py-8 lg:grid-cols-[18rem_minmax(0,1fr)]"
+          >
+            <h2 id="demo-video-heading" className="text-xs font-semibold tracking-[0.28em] text-gray-400 sm:tracking-[0.4em]">DEMO_VIDEO</h2>
+            <div className="aspect-video w-full max-w-3xl overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+                title={`${project.title} demo video`}
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            </div>
+          </section>
+        )}
+
+        {project.futureWork && (
+          <section
+            aria-labelledby="reflection-heading"
+            className="grid gap-5 border-b border-zinc-800 py-8 lg:grid-cols-[18rem_minmax(0,1fr)]"
+          >
+            <h2 id="reflection-heading" className="text-xs font-semibold tracking-[0.28em] text-gray-400 sm:tracking-[0.4em]">REFLECTION</h2>
+            <div className="min-w-0 rounded-xl border border-zinc-800 bg-zinc-950 p-4 sm:p-5">
+              <h3 className="font-semibold text-white">Future Work</h3>
+              <p className="mt-2 max-w-3xl leading-relaxed text-zinc-300">{project.futureWork}</p>
+            </div>
+          </section>
+        )}
 
         {project.developmentProcess && (
           <section
@@ -245,9 +271,9 @@ function ProjectDetail() {
             <div>
               <h2
                 id="development-process-heading"
-                className="text-xs font-semibold tracking-[0.28em] text-cyan-400 sm:tracking-[0.4em]"
+                className="text-xs font-semibold tracking-[0.28em] text-gray-400 sm:tracking-[0.4em]"
               >
-                DEVELOPMENT PROCESS
+                DEVELOPMENT_PROCESS
               </h2>
               <div className="mt-5 h-px w-20 bg-cyan-400"></div>
             </div>

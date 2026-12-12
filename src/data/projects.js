@@ -443,21 +443,117 @@ export const projects = [
     image: "/projects/navi-smart-wheelchair.webp",
     imageAlt: "Front view of the N.A.V.I. prototype with its joystick, display, and wiring",
     imageFit: "portrait",
-    imagePosition: "object-[center_26%]",
+    imagePosition: "object-[center_10%]",
     details:
       "N.A.V.I. was built as a UCF computer and electrical engineering senior design project. A Raspberry Pi 5 handled computer vision and the user interface, while an ESP32 handled joystick input, local sensor checks, and safety overrides.",
     problem:
       "We wanted to add obstacle awareness to a powered wheelchair while preserving manual joystick control and allowing the embedded controller to respond if communication with the vision computer was lost.",
     solution:
       "We used the Raspberry Pi for camera processing and sent a safety flag to the ESP32 over USB-to-UART. The ESP32 handled the emergency stop, communication watchdog, ultrasonic checks, and tilt monitoring. Steering remained under joystick control in the final prototype.",
+    futureWork:
+      "With more time, we would add machine learning so the wheelchair could detect objects and identify what they are, rather than only sensing that something is in the way.",
+    systemDesign: {
+      paths: [
+        {
+          title: "Sensing and safety",
+          nodes: [
+            { title: "Camera and ToF sensor", description: "Video and distance readings" },
+            { title: "Raspberry Pi 5", description: "Processes camera and distance data, runs the display, and sends a safety flag over USB-to-UART." },
+            { title: "ESP32", description: "Reads the safety flag, emergency stop, ultrasonic sensors, and tilt sensor. Controls the relay cutoff." },
+          ],
+        },
+        {
+          title: "Manual steering",
+          nodes: [
+            { title: "Joystick", description: "The rider steers manually." },
+            { title: "Relay cutoff", description: "The ESP32 can interrupt joystick control." },
+            { title: "Wheelchair controls", description: "Receive joystick input when the cutoff is inactive." },
+          ],
+        },
+      ],
+      diagrams: [
+        {
+          title: "Raspberry Pi Software Flow",
+          image: "/projects/navi-raspberry-pi-flow.png",
+          alt: "Flowchart of Raspberry Pi startup, display inputs, hazard checks, and safety flag updates",
+        },
+        {
+          title: "ESP32 Safety Control Flow",
+          image: "/projects/navi-esp32-safety-flow.png",
+          alt: "Flowchart of ESP32 checks for emergency stop, communication loss, hazards, obstacles, and tilt before commanding the relays",
+        },
+      ],
+    },
     role:
       "I worked on the software architecture, vision integration, wiring plan, and prototype testing. I also presented how the Raspberry Pi and ESP32 communicated and how the ESP32 handled safety overrides.",
-    features: [
-      "Manual joystick control and a physical emergency stop",
-      "Camera-based color detection with OpenCV",
-      "Time-of-flight and ultrasonic distance sensing",
-      "ESP32 communication watchdog and tilt monitoring",
+    keyResults: [
+      { label: "Red-object detection", value: "100%", note: "11 of 11 trials (target ≥95%)" },
+      { label: "ToF distance accuracy", value: "±0.5%", note: "Cutoff at 1,533–1,537 mm (target ±5%)" },
+      { label: "Emergency stop halt", value: "≤10 ms", note: "Target ≤500 ms" },
     ],
+    prototypeTesting: {
+      criticalResults: [
+        {
+          title: "Webcam red detection accuracy",
+          target: "≥95%",
+          result: "Detected the red object in 11 of 11 trials (100%).",
+          outcome: "Pass",
+        },
+        {
+          title: "ToF distance detection accuracy",
+          target: "±5%",
+          result: "Cutoff triggered at 1,533–1,537 mm (−0.5% to −0.2%).",
+          outcome: "Pass",
+        },
+        {
+          title: "Emergency stop response",
+          target: "≤500 ms",
+          result: "The relays opened during the E-stop interrupt. The ESP32 confirmed halt in ≤10 ms.",
+          outcome: "Pass",
+        },
+      ],
+      overallResults: [
+        {
+          title: "Emergency stop button",
+          trials: 10,
+          rearm: "100%",
+          cut: "100%",
+          confirmation: "Handled on the ESP32. Halt confirmed in ≤10 ms.",
+          notes: "Relays opened during the interrupt.",
+        },
+        {
+          title: "Red object (webcam)",
+          trials: 11,
+          rearm: "100%",
+          cut: "100%",
+          confirmation: "16–75 ms, mean 51 ms",
+          notes: "0.5 s clear hold before re-arm.",
+        },
+        {
+          title: "ToF (moving object)",
+          trials: 4,
+          rearm: "100%",
+          cut: "100%",
+          confirmation: "35–82 ms, mean 62 ms",
+          notes: "Triggered at 1,533–1,537 mm.",
+        },
+        {
+          title: "ToF (stationary object)",
+          trials: 10,
+          rearm: "100%",
+          cut: "100%",
+          confirmation: "13–75 ms, mean 53 ms",
+        },
+        {
+          title: "Tilt (IMU)",
+          trials: 5,
+          rearm: "100%",
+          cut: "100%",
+          confirmation: "Handled on the ESP32.",
+          notes: "±15° from the measured level.",
+        },
+      ],
+    },
     stack: ["Raspberry Pi 5", "ESP32", "Python", "OpenCV", "UART"],
     links: {
       github: "https://github.com/willjucf/NAVI",

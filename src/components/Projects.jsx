@@ -20,7 +20,7 @@ function ProjectCard({ project, lead = false }) {
       src={project.image}
       alt={project.imageAlt || ""}
       className={lead
-        ? "mx-auto block h-auto max-h-[25rem] w-auto max-w-full rounded-xl border border-cyan-800/60 object-contain md:ml-auto md:mr-0 lg:max-h-[28rem]"
+        ? `block h-[21rem] w-full rounded-xl border border-cyan-800/60 object-cover lg:h-[23rem] ${project.imagePosition || "object-center"}`
         : `aspect-[2/1] w-full border-b border-zinc-800 bg-zinc-900 ${imageMode} ${project.imageFit === "contain" ? "p-4" : ""}`}
     />
   )
