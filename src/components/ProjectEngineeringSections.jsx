@@ -4,7 +4,7 @@ export function ProjectSystemDesign({ paths, diagrams }) {
   return (
     <section
       aria-labelledby="project-system-architecture"
-      className="grid gap-5 border-b border-zinc-900 py-8 lg:grid-cols-[18rem_minmax(0,1fr)]"
+      className="grid gap-5 py-8 lg:grid-cols-[18rem_minmax(0,1fr)]"
     >
       <h2 id="project-system-architecture" className="text-xs font-semibold tracking-[0.28em] text-cyan-300 sm:tracking-[0.4em]">
         SYSTEM_ARCHITECTURE
