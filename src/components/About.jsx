@@ -8,9 +8,9 @@ function About() {
       <div className="mt-5 grid items-start gap-5 sm:mt-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-10">
         <div className="max-w-3xl space-y-4 text-base leading-relaxed text-zinc-300">
           <p className="text-zinc-100 sm:text-lg">
-            I studied Computer Engineering at the University of Central Florida.
+            I graduated from the University of Central Florida with a degree in Computer Engineering.
             I’m interested in embedded hardware, electronics prototyping, and
-            hardware testing.
+            hardware testing. I hope to pursue a master’s degree in Electrical Engineering.
           </p>
 
           <p>
