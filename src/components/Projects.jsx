@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { ledgerProjects } from "../data/projects"
+import ProjectImage from "./ProjectImage"
 
 const statusLabels = {
   COMPLETE: "Complete",
@@ -16,8 +17,8 @@ function ProjectCard({ project, lead = false }) {
     ? "object-contain"
     : `object-cover ${project.imagePosition || "object-center"}`
   const image = project.image && (
-    <img
-      src={project.image}
+    <ProjectImage
+      project={project}
       alt={project.imageAlt || ""}
       className={lead
         ? `block h-[21rem] w-full rounded-xl border border-cyan-800/60 object-cover lg:h-[23rem] ${project.imagePosition || "object-center"}`

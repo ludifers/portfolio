@@ -410,6 +410,7 @@ export const projects = [
     category: "EMBEDDED_SYSTEMS",
     status: "IN_PROGRESS",
     image: "/projects/interactive-desktop-aquarium-octopus.png",
+    hoverImage: "/projects/aquarium.gif",
     imageAlt: "Purple pixel-art octopus with cyan highlights",
     imageFit: "contain",
     summary:

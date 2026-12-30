@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { homepageProjects } from "../data/projects"
 import HomepageSectionHeading from "./HomepageSectionHeading"
 import ProjectStatus from "./ProjectStatus"
+import ProjectImage from "./ProjectImage"
 import ProjectTechTags from "./ProjectTechTags"
 
 function ProjectCard({ project }) {
@@ -12,8 +13,8 @@ function ProjectCard({ project }) {
     >
       {project.image && (
         <div className="aspect-[2/1] w-full overflow-hidden border-b border-zinc-800 bg-zinc-900">
-          <img
-            src={project.image}
+          <ProjectImage
+            project={project}
             alt={project.imageAlt || `${project.title} preview`}
             className={`h-full w-full ${project.imageFit === "contain" ? "object-contain p-3" : `object-cover ${project.imagePosition || "object-center"}`}`}
           />

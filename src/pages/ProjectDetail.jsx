@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react"
 import { Navigate, useNavigate, useParams } from "react-router-dom"
 import { projects } from "../data/projects"
 import ProjectStatus from "../components/ProjectStatus"
+import ProjectImage from "../components/ProjectImage"
 import ProjectTechTags from "../components/ProjectTechTags"
 import { ProjectPrototypeTesting, ProjectSystemDesign } from "../components/ProjectEngineeringSections"
 
@@ -166,10 +167,10 @@ function ProjectDetail() {
           </div>
           {project.image && (
             <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
-              <img
-                src={project.image}
+              <ProjectImage
+                project={project}
                 alt={project.imageAlt || `${project.title} preview`}
-                className={`block h-auto w-full rounded-lg border border-zinc-800 lg:absolute lg:inset-0 lg:h-full ${sideImageMode}`}
+                className={`block h-auto w-full rounded-lg border border-zinc-800 lg:absolute lg:inset-0 lg:h-full ${sideImageMode} ${project.hoverImage ? "max-lg:aspect-square" : ""}`}
               />
             </div>
           )}
