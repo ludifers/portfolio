@@ -645,8 +645,8 @@ export const projects = [
 export const ledgerProjects = [
   "navi-smart-wheelchair",
   "interactive-desktop-aquarium",
-  "deadmans-tale",
   "nova-outdoor-light",
+  "deadmans-tale",
 ].map((id) => projects.find((project) => project.id === id))
 
 export const homepageProjects = ledgerProjects.filter((project) => project.showOnHomepage !== false)
