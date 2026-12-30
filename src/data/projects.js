@@ -561,10 +561,92 @@ export const projects = [
       demoLabel: "Watch Senior Design Demo ↗",
     },
   },
+  {
+    id: "nova-outdoor-light",
+    title: "Novas Outdoor Light",
+    image: "/projects/lamp-wall-down.svg",
+    imageAlt: "A corner lamp shining a warm beam onto a front door’s keyhole and handle",
+    imagePosition: "outdoor-light",
+    category: "POWER_ELECTRONICS",
+    status: "IN_PROGRESS",
+    showOnHomepage: false,
+    summary:
+      "A rechargeable light designed to illuminate my front door when someone approaches after dark, without permanent wiring.",
+    details:
+      "Novas Outdoor Light is a rechargeable, motion-activated lighting system designed to illuminate my front door entrance at night. The project involves developing a custom PCB, designing the power circuitry, integrating sensors, and creating a 3D-printed enclosure.",
+    role:
+      "Independent hardware and embedded systems development, including component selection, circuit design, power calculations, PCB design, firmware development, and mechanical design.",
+    problem:
+      "When returning home at night, insufficient lighting around my front door makes it difficult to locate the keyhole and unlock the door. I wanted an automatic lighting solution that could operate without permanent electrical wiring or frequent recharging.",
+    solution:
+      "I’m developing a rechargeable outdoor light that uses motion detection and ambient light sensing to automatically illuminate the entrance when someone approaches after dark. The system is designed to minimize standby power consumption and target approximately one month of operation between charges.",
+    requirements: [
+      "Brightness target of 200 lumens",
+      "Motion-activated illumination",
+      "Nighttime-only operation based on ambient light",
+      "Runtime target of approximately 30 days between charges",
+      "USB-C rechargeable battery",
+      "Standalone ESP32",
+      "Custom PCB",
+      "3D-printed enclosure",
+      "Installation beneath a covered entrance",
+    ],
+    systemDesign: {
+      paths: [
+        {
+          title: "Power path",
+          nodes: [
+            { title: "USB-C charging", description: "Recharge the battery between uses." },
+            { title: "Battery", description: "Power the light without permanent wiring." },
+            { title: "Power circuitry", description: "Drive the LED and supply the ESP32 and sensors." },
+          ],
+        },
+        {
+          title: "Lighting control",
+          nodes: [
+            { title: "Motion and ambient light", description: "Detect an approach and check whether it’s dark." },
+            { title: "Standalone ESP32", description: "Activate the light only when both conditions are met." },
+            { title: "LED lighting", description: "Illuminate the entrance and keyhole." },
+          ],
+        },
+      ],
+    },
+    engineeringSections: [
+      {
+        title: "Component Selection",
+        text: "I’m comparing LED datasheets to estimate the drive current needed for the 200-lumen target. For the motion and ambient light sensors, I’m weighing standby current against the ability to detect an approach and distinguish daylight from darkness under the covered entrance.",
+      },
+      {
+        title: "Electrical Design & Calculations",
+        text: "I’ll compare the battery’s operating voltage range with the LED’s forward voltage at the intended current to evaluate driver options. The custom PCB also needs USB-C charging circuitry and a regulated supply for the ESP32 and sensors.",
+        pending: ["Circuit schematic", "Driver and regulator calculations", "Custom PCB renders"],
+      },
+      {
+        title: "Power Consumption & Battery Life",
+        text: "To assess the 30-day target, I’ll estimate daily energy use from standby current, the number of nighttime activations, and how long the light stays on each time. I’ll compare that budget with usable battery capacity, accounting for conversion losses.",
+        pending: ["Power budget and battery life calculations"],
+      },
+      {
+        title: "Mechanical Design",
+        text: "I plan to model the 3D-printed enclosure in Fusion 360 for mounting beneath the covered entrance. The layout needs to direct light toward the lock, keep the sensors unobstructed, and leave the USB-C port accessible for charging.",
+        pending: ["Enclosure CAD models"],
+      },
+      {
+        title: "Development Progress",
+        text: "I’ve established the initial requirements and system architecture. I’m now selecting components and designing the electrical circuits. Light output and time between charges still need to be verified on a prototype.",
+        pending: ["Prototype photographs"],
+      },
+    ],
+    stack: ["ESP32", "Power Electronics", "LED Driver", "Battery Management", "PCB Design", "Embedded Systems", "Fusion 360"],
+    links: {},
+  },
 ].sort((a, b) => a.title.localeCompare(b.title))
 
 export const ledgerProjects = [
   "navi-smart-wheelchair",
   "interactive-desktop-aquarium",
   "deadmans-tale",
+  "nova-outdoor-light",
 ].map((id) => projects.find((project) => project.id === id))
+
+export const homepageProjects = ledgerProjects.filter((project) => project.showOnHomepage !== false)

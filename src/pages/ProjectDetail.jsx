@@ -39,6 +39,7 @@ function ProjectDetail() {
   }
 
   const project = projects[projectIndex]
+  const items = project.requirements ?? project.features
   const imagePositionClass = project.imagePosition || "object-center"
   const sideImageMode =
     project.imageFit === "logo"
@@ -153,7 +154,7 @@ function ProjectDetail() {
           : "lg:grid-cols-[18rem_minmax(0,1fr)]"}`}>
           <div>
             <p className="text-xs font-semibold tracking-[0.28em] text-gray-400 sm:tracking-[0.4em]">
-              OVERVIEW
+              {project.engineeringSections ? "PROJECT_OVERVIEW" : "OVERVIEW"}
             </p>
             <div className="mt-5 h-px w-20 bg-cyan-400"></div>
           </div>
@@ -208,15 +209,15 @@ function ProjectDetail() {
           ))}
         </section>
 
-        {project.features?.length > 0 && (
+        {items?.length > 0 && (
         <section className="grid gap-8 border-b border-zinc-800 py-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <div>
             <p className="text-xs font-semibold tracking-[0.28em] text-gray-400 sm:tracking-[0.4em]">
-              FEATURES
+              {project.requirements ? "DESIGN_REQUIREMENTS" : "FEATURES"}
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {project.features.map((feature) => (
+            {items.map((feature) => (
               <div
                 key={feature}
                 className="rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-gray-300"
@@ -227,6 +228,27 @@ function ProjectDetail() {
           </div>
         </section>
         )}
+
+        {project.engineeringSections?.map(({ title, text, pending }) => (
+          <section key={title} className="grid gap-5 border-b border-zinc-800 py-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.24em] text-gray-400">
+              {title}
+            </h2>
+            <div className="max-w-3xl">
+              <p className="leading-relaxed text-gray-300">{text}</p>
+              {pending && (
+                <ul className="mt-4 grid gap-3">
+                  {pending.map((item) => (
+                    <li key={item} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-zinc-300">
+                      {item}
+                      <span className="font-mono text-xs text-zinc-400">Planned</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        ))}
 
         {project.prototypeTesting && <ProjectPrototypeTesting tests={project.prototypeTesting} />}
 

@@ -16,7 +16,7 @@ export function ProjectSystemDesign({ paths, diagrams }) {
             Signal Flow
           </summary>
         <figure
-          aria-label="Signal flow through the N.A.V.I. prototype"
+          aria-label="System signal flow"
           className="grid gap-5 border-t border-zinc-800 p-4 sm:p-5"
         >
           {paths.map((path) => (
@@ -45,6 +45,7 @@ export function ProjectSystemDesign({ paths, diagrams }) {
         </figure>
         </details>
 
+        {diagrams?.length > 0 && (
         <details className="mt-5 rounded-xl border border-zinc-800 bg-zinc-950">
           <summary className="cursor-pointer rounded-xl px-4 py-3 text-sm font-semibold text-cyan-300 hover:text-white focus-visible:outline-2 focus-visible:outline-cyan-400">
             Control Flow Details
@@ -82,6 +83,7 @@ export function ProjectSystemDesign({ paths, diagrams }) {
             ))}
           </div>
         </details>
+        )}
       </div>
     </section>
   )

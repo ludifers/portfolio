@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { ledgerProjects } from "../data/projects"
+import { homepageProjects } from "../data/projects"
 import HomepageSectionHeading from "./HomepageSectionHeading"
 import ProjectStatus from "./ProjectStatus"
 import ProjectTechTags from "./ProjectTechTags"
@@ -45,7 +45,7 @@ function HomepageProjects() {
       </p>
 
       <ul className="mt-5 grid gap-4 sm:mt-6 md:grid-cols-3">
-        {ledgerProjects.map((project) => (
+        {homepageProjects.map((project) => (
           <li key={project.id} className="min-w-0">
             <ProjectCard project={project} />
           </li>

@@ -1,0 +1,53 @@
+<!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-lamp-wall-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="320"
+  viewBox="0 0 80 40"
+  fill="none"
+  stroke="#67e8f9"
+  stroke-width="1.15"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <defs>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="16" y1="14" x2="54" y2="24">
+      <stop stop-color="#ffe3a0" stop-opacity=".65"/>
+      <stop offset=".65" stop-color="#ffbc57" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ffbc57" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#ffda8f" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffad42" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation=".6"/></filter>
+    <clipPath id="door"><rect x="39" y="4" width="21" height="33"/></clipPath>
+  </defs>
+  <g stroke-width=".55" stroke="#32849a">
+    <path d="M30 37h39M37 37V2h25v35"/>
+    <rect x="39" y="4" width="21" height="33" fill="#0c2430" stroke="#67e8f9" stroke-width=".85"/>
+    <path d="M42 7h15v9H42zM49.5 7v9M42 28h15v6H42zM49.5 28v6"/>
+    <path d="M60 9v3m0 17v3" stroke="#67e8f9" stroke-width="1"/>
+  </g>
+  <g stroke="none">
+    <path d="M12.7 17.8 19.4 10.4 53 10Q63 22 50 35Z" fill="url(#beam)" filter="url(#soft)"/>
+    <ellipse cx="44" cy="21" rx="16" ry="15" fill="url(#pool)" clip-path="url(#door)"/>
+    <ellipse cx="44" cy="37" rx="12" ry="1.4" fill="url(#pool)" opacity=".48"/>
+  </g>
+  <g stroke="#ffe4a3" stroke-width=".55" fill="#30271e">
+    <circle cx="44" cy="20.5" r="1.9"/>
+    <path d="M44 20.25v1" stroke-width=".47"/>
+    <circle cx="44" cy="20.15" r=".48" fill="#ffe4a3" stroke="none"/>
+    <circle cx="44" cy="24.7" r="1.15"/>
+    <path d="M44 24.7h4.5" stroke-width=".9"/>
+  </g>
+  <g transform="translate(-3 0)">
+    <path d="M6 3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
+    <path d="M8 6h4a2 2 0 0 1 2 2v2"/>
+  </g>
+  <g transform="translate(11 10) rotate(-48) translate(-14 -13)">
+    <ellipse cx="14" cy="20.6" rx="8" ry="2.2" fill="url(#pool)" stroke="none"/>
+    <path d="M19.929 18.629A1 1 0 0 1 19 20H9a1 1 0 0 1-.928-1.371l2-5A1 1 0 0 1 11 13h6a1 1 0 0 1 .928.629z" />
+  </g>
+</svg>

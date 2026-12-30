@@ -46,7 +46,7 @@ function ProjectCard({ project, lead = false }) {
             {project.summary}
           </p>
           {!project.image && (
-            <ul className="mt-4 flex flex-wrap gap-1.5">
+            <ul className="mb-4 flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <li key={tech} className="rounded-md bg-zinc-900 px-2 py-1 text-xs text-zinc-300">
                   {tech}
