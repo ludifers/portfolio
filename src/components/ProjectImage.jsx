@@ -12,17 +12,10 @@ function ProjectImage({ project, alt, className }) {
       onPointerEnter={(event) => setHovered(event.pointerType !== "touch")}
       onPointerLeave={() => setHovered(false)}
     >
-      {hovered && (
-        <img
-          src={project.hoverImage}
-          alt=""
-          className="absolute inset-0 h-full w-full scale-125 object-cover blur-lg brightness-75"
-        />
-      )}
       <img
         src={hovered ? project.hoverImage : project.image}
         alt={alt}
-        className={`absolute inset-0 h-full w-full object-contain ${hovered ? "[image-rendering:pixelated]" : "p-[inherit]"}`}
+        className={`absolute inset-0 h-full w-full ${hovered ? "object-fill [image-rendering:pixelated]" : "object-contain p-[inherit]"}`}
       />
     </div>
   )
